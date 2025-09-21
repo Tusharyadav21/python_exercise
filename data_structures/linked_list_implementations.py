@@ -124,23 +124,26 @@ class doublyLinkedList:
         self.tail = tail
 
     def insert_at_begining(self, value):
-        if self.head == None:
-            self.head = doublyLinkedListNode(value)
-            return
-
-        new_node = doublyLinkedListNode(value, next=self.head)
-        self.tail = self.head
-        self.head = new_node
+        print("insert_at_begining 1", self.head, self.tail, value)
+        if self.head is None:
+            self.head = self.tail = doublyLinkedListNode(value)
+        else:
+            new_node = doublyLinkedListNode(value, next=self.head)
+            self.head.prev = new_node
+            self.head = new_node
+        print("insert_at_begining 2", self.head, self.tail, value)
 
     def insert_at_end(self, value):
-        curr = self.head
-        while curr:
-            if curr.next is None:
-                new_node = doublyLinkedListNode(value, prev=curr.prev)
-                curr.next = new_node
-                break
+        print("insert_at_end 1", self.head, self.tail, value)
+        if self.tail == None:
+            self.head = self.tail = doublyLinkedListNode(value)
+            return
 
-            curr = curr.next
+        new_node = doublyLinkedListNode(value, prev=self.tail)
+        self.tail.next = new_node
+        new_node.prev = self.tail
+        self.tail = new_node
+        print("insert_at_end 2", self.head, self.tail, value)
 
     def display(self):
         curr = self.head
