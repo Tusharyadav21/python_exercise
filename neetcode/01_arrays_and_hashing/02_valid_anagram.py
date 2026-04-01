@@ -13,11 +13,23 @@ Example 2:
 Input: s = "rat", t = "car"
 Output: false
 """
+from collections import Counter
 
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
         # Implement your solution here
-        pass
+        if len(s) != len(t):
+            return False
+
+        word_count = Counter(s)  
+
+        for char in t:
+            word_count[char] -= 1
+            if word_count[char] <= -1:
+                return False
+
+        return True
+        
 
 # Test Cases
 if __name__ == "__main__":

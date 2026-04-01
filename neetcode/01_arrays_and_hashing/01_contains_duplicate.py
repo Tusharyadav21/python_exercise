@@ -22,8 +22,7 @@ from typing import List
 class Solution:
     def containsDuplicate(self, nums: List[int]) -> bool:
         # Implement your solution here
-        
-        pass
+        return len(nums) != len(set(nums))
 
 # Test Cases
 if __name__ == "__main__":
